@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: footoracle-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: API_FOOTBALL_KEY
+        sync: false # Tu devras coller la valeur dans l'interface Render
+      - key: FOOTBALL_DATA_KEY
+        sync: false
